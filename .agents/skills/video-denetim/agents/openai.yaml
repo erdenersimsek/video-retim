@@ -1,0 +1,13 @@
+interface:
+  display_name: Video Denetim
+  short_description: İngilizce video ve sesleri hedef pazara göre denetle
+  default_prompt: $video-denetim ile bu bölüm üzerinde çalış.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

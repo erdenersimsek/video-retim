@@ -1,0 +1,13 @@
+interface:
+  display_name: Video Gündem
+  short_description: Ülke bazında kısa video ve trend araştırması yap
+  default_prompt: $video-gundem ile bu bölüm üzerinde çalış.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

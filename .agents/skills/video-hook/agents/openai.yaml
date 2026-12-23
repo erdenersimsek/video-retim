@@ -1,0 +1,13 @@
+interface:
+  display_name: Video Hook
+  short_description: Hedef ülkeye uygun iki İngilizce açılış tasarla
+  default_prompt: $video-hook ile bu bölüm üzerinde çalış.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
