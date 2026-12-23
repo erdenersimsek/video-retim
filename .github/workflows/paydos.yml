@@ -1,0 +1,32 @@
+name: Paydos render
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Araçları kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-open-sans
+          python3 -m pip install -r requirements.txt
+      - name: Filmi üret ve doğrula
+        run: |
+          bash render.sh preview
+          python3 verify.py 01 preview
+          bash render.sh final
+          python3 verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paydos-01
+          path: dist/
+          if-no-files-found: error
